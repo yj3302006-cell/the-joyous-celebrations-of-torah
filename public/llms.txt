@@ -1,0 +1,16 @@
+# חתונות רנה של תורה
+
+אתר רשמי: https://torah-infused-weddings.web.app/
+
+## תיאור
+
+חתונות רנה של תורה הוא לוח שמחות וחתונות של ישיבת רנה של תורה בכרמיאל.
+האתר מציג חתונות קרובות, רשימת חתונות ושמחות, פרטי אירועים ולוח שנה עברי.
+
+## קישורים
+
+- עמוד ראשי: https://torah-infused-weddings.web.app/
+- רשימת חתונות: https://torah-infused-weddings.web.app/?tab=list
+- לוח שנה עברי: https://torah-infused-weddings.web.app/?tab=calendar
+- אזור חתנים: https://torah-infused-weddings.web.app/?tab=grooms
+- Sitemap: https://torah-infused-weddings.web.app/sitemap.xml
