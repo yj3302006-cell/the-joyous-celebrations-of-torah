@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrator account authorized to manage yeshiva weddings and site content",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Google account email address"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the administrator"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["בעלים", "מנהל תוכן", "גבאי שמחות", "אחראי עדכונים"],
+          "description": "Administrative role level"
+        },
+        "isOwner": {
+          "type": "boolean",
+          "description": "True if owner (yj330330@gmail.com, g0548533206@gmail.com, or yj3302006@gmail.com)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        }
+      },
+      "required": ["email", "fullName", "role"]
+    },
+    "Wedding": {
+      "title": "Wedding",
+      "description": "Yeshiva wedding announcement details",
+      "type": "object",
+      "properties": {
+        "groomName": { "type": "string" },
+        "groomTitle": { "type": "string" },
+        "groomShiur": { "type": "string" },
+        "groomCity": { "type": "string" },
+        "groomParents": { "type": "string" },
+        "groomParentsTitle": { "type": "string" },
+        "groomPhone": { "type": "string" },
+        "brideName": { "type": "string" },
+        "brideTitle": { "type": "string" },
+        "brideCity": { "type": "string" },
+        "brideParents": { "type": "string" },
+        "brideParentsTitle": { "type": "string" },
+        "brideSeminar": { "type": "string" },
+        "dateGregorian": { "type": "string" },
+        "dateHebrew": { "type": "string" },
+        "dayOfWeekHebrew": { "type": "string" },
+        "hallName": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "chuppahTime": { "type": "string" },
+        "receptionTime": { "type": "string" },
+        "danceTime": { "type": "string" },
+        "musicians": { "type": "string" },
+        "wazeUrl": { "type": "string" },
+        "mapsUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": [
+        "groomTitle",
+        "groomName",
+        "groomShiur",
+        "groomParents",
+        "groomCity",
+        "brideName",
+        "brideParents",
+        "brideCity",
+        "dateGregorian",
+        "dateHebrew",
+        "dayOfWeekHebrew",
+        "receptionTime",
+        "chuppahTime",
+        "hallName",
+        "city",
+        "address",
+        "createdAt"
+      ]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Yeshiva general celebration or event announcement",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "dateGregorian": { "type": "string" },
+        "dateHebrew": { "type": "string" },
+        "dayOfWeekHebrew": { "type": "string" },
+        "time": { "type": "string" },
+        "location": { "type": "string" },
+        "address": { "type": "string" },
+        "musicians": { "type": "string" },
+        "mapsUrl": { "type": "string" },
+        "wazeUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": [
+        "title",
+        "category",
+        "dateGregorian",
+        "dateHebrew",
+        "dayOfWeekHebrew",
+        "time",
+        "location",
+        "createdAt"
+      ]
+    },
+    "FeedbackMessage": {
+      "title": "FeedbackMessage",
+      "description": "Contact or update message sent by visitors",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string" },
+        "senderPhone": { "type": "string" },
+        "senderEmail": { "type": "string" },
+        "subject": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["senderName", "subject", "content", "createdAt", "isRead"]
+    },
+    "BlockedDate": {
+      "title": "BlockedDate",
+      "description": "Calendar dates on which weddings should not be scheduled",
+      "type": "object",
+      "properties": {
+        "dateGregorian": { "type": "string" },
+        "dateHebrew": { "type": "string" },
+        "dayOfWeekHebrew": { "type": "string" },
+        "title": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["dateGregorian", "dateHebrew", "title", "createdAt"]
+    },
+    "HallPreset": {
+      "title": "HallPreset",
+      "description": "Reusable wedding venue details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "address": { "type": "string" },
+        "wazeUrl": { "type": "string" },
+        "mapsUrl": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["name", "city", "address"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Site-wide configuration such as logo and construction banner",
+      "type": "object",
+      "properties": {
+        "logoDataUrl": { "type": "string" },
+        "showConstructionNotice": { "type": "boolean" },
+        "constructionNoticeText": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Authorized administrators list"
+    },
+    "/weddings/{weddingId}": {
+      "schema": { "$ref": "Wedding" },
+      "description": "Wedding records collection"
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "Event" },
+      "description": "Yeshiva events collection"
+    },
+    "/blockedDates/{blockedDateId}": {
+      "schema": { "$ref": "BlockedDate" },
+      "description": "Calendar dates on which weddings should not be scheduled"
+    },
+    "/halls/{hallId}": {
+      "schema": { "$ref": "HallPreset" },
+      "description": "Reusable wedding venue details"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "FeedbackMessage" },
+      "description": "Visitor inquiries and feedback"
+    },
+    "/config/general": {
+      "schema": { "$ref": "SiteConfig" },
+      "description": "General site configuration"
+    }
+  }
+}

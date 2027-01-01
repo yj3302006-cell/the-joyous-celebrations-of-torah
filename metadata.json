@@ -1,0 +1,6 @@
+{
+  "name": "שמחות ישיבת רנה של תורה - כרמיאל",
+  "description": "פורטל השמחות המרכזי של ישיבת רנה של תורה - כרמיאל: לוח החתונות הקרובות, פרטי אולמות, בעלי המנגנים והוספת שמחות חדשות.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerEmail() {
+      return isSignedIn() && (
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() in [
+          'yj330330@gmail.com',
+          'g0548533206@gmail.com',
+          'yj3302006@gmail.com'
+        ]
+      );
+    }
+
+    function adminRole() {
+      return isSignedIn() &&
+        request.auth.token.email is string &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()))
+        ? get(/databases/$(database)/documents/admins/$(request.auth.token.email.lower())).data.role
+        : isSignedIn() &&
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          ? get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role
+          : null;
+    }
+
+    function canManageWeddings() {
+      return isOwnerEmail() ||
+        adminRole() in ['מנהל תוכן', 'אחראי עדכונים', 'גבאי שמחות'];
+    }
+
+    function canManageAdminSettings() {
+      return isOwnerEmail() || adminRole() == 'מנהל תוכן';
+    }
+
+    // Only owners can list the administrator roster; admins can read their own record.
+    match /admins/{adminId} {
+      allow get: if isOwnerEmail() || (
+        isSignedIn() &&
+        request.auth.token.email is string &&
+        adminId == request.auth.token.email.lower()
+      );
+      allow list: if isOwnerEmail();
+      allow write: if isOwnerEmail();
+    }
+
+    // Weddings Collection: Public read, admin write
+    match /weddings/{weddingId} {
+      allow read: if true;
+      allow write: if canManageWeddings();
+    }
+
+    match /archivedWeddings/{weddingId} {
+      allow read: if true;
+      allow write: if canManageWeddings();
+    }
+
+    // Events Collection: Public read, admin write
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if canManageAdminSettings();
+    }
+
+    match /news/{newsPostId} {
+      allow read: if true;
+      allow write: if canManageAdminSettings();
+    }
+
+    // Shared calendar restrictions and venue presets
+    match /blockedDates/{blockedDateId} {
+      allow read: if true;
+      allow write: if canManageAdminSettings();
+    }
+
+    match /halls/{hallId} {
+      allow read: if true;
+      allow write: if canManageAdminSettings();
+    }
+
+    // Feedback Messages: Public can send messages, only admins can view and manage
+    match /feedback/{feedbackId} {
+      allow create: if true;
+      allow read, update, delete: if canManageAdminSettings();
+    }
+
+    // Site configuration and public group labels: Public read, admin write
+    match /config/{configId} {
+      allow read: if true;
+      allow write: if canManageAdminSettings();
+    }
+
+    // Phone subscribers and telephony credentials are managed only by trusted server functions.
+    match /phoneSubscribers/{subscriberId} {
+      allow read, write: if canManageAdminSettings();
+    }
+
+    match /subscriptionRateLimits/{rateLimitId} {
+      allow read, write: if false;
+    }
+
+    match /systemConfig/{configId} {
+      allow read: if canManageAdminSettings();
+      allow write: if false;
+    }
+
+    match /chintukRuns/{runId} {
+      allow read: if canManageAdminSettings();
+      allow write: if false;
+    }
+  }
+}

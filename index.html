@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      .startup-loader {
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1rem;
+        background: radial-gradient(ellipse at center, #451a03 0%, #1c1917 72%);
+        color: #fcd34d;
+      }
+
+      .startup-loader-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        pointer-events: auto;
+      }
+
+      .startup-loader svg {
+        width: min(82vw, 380px);
+        height: min(52vh, 417px);
+        overflow: visible;
+      }
+
+      .startup-goblet-left,
+      .startup-goblet-right {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-duration: 1.25s;
+        animation-timing-function: cubic-bezier(.2,.8,.2,1);
+        animation-fill-mode: both;
+      }
+
+      .startup-goblet-left {
+        animation-name: startup-approach-left;
+      }
+
+      .startup-goblet-right {
+        animation-name: startup-approach-right;
+      }
+
+      .startup-wine-rise {
+        opacity: 0;
+        clip-path: inset(100% 0 0 0);
+        animation: startup-pour 850ms cubic-bezier(.3,.7,.25,1) 480ms both;
+      }
+
+      .startup-title {
+        max-width: 92vw;
+        margin: 0;
+        color: #fef3c7;
+        font-family: 'Frank Ruhl Libre', Georgia, serif;
+        font-size: clamp(1.8rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: center;
+        text-shadow: 0 3px 24px rgb(245 158 11 / 45%);
+      }
+
+      @keyframes startup-approach-left {
+        0% { transform: translateX(-52px); }
+        52% { transform: translateX(4px); }
+        72%, 100% { transform: translateX(0); }
+      }
+
+      @keyframes startup-approach-right {
+        0% { transform: translateX(52px); }
+        52% { transform: translateX(-4px); }
+        72%, 100% { transform: translateX(0); }
+      }
+
+      @keyframes startup-pour {
+        0% { opacity: 0; clip-path: inset(100% 0 0 0); }
+        15% { opacity: 1; }
+        100% { opacity: 1; clip-path: inset(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .startup-goblet-left,
+        .startup-goblet-right {
+          animation: none;
+        }
+
+        .startup-wine-rise {
+          opacity: 1;
+          clip-path: none;
+          animation: none;
+        }
+      }
+    </style>
+    <title>חתונות רנה של תורה | כרמיאל</title>
+    <meta name="description" content="לוח החתונות והשמחות של ישיבת רנה של תורה בכרמיאל. צפו בחתונות הקרובות, בפרטי השמחות ובלוח השנה העברי." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="https://torah-infused-weddings.web.app/" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content="חתונות רנה של תורה" />
+    <meta property="og:title" content="חתונות רנה של תורה | כרמיאל" />
+    <meta property="og:description" content="לוח החתונות והשמחות של ישיבת רנה של תורה בכרמיאל. צפו בחתונות הקרובות, בפרטי השמחות ובלוח השנה העברי." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://torah-infused-weddings.web.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="חתונות רנה של תורה | כרמיאל" />
+    <meta name="twitter:description" content="לוח החתונות והשמחות של ישיבת רנה של תורה בכרמיאל. צפו בחתונות הקרובות, בפרטי השמחות ובלוח השנה העברי." />
+    <meta name="theme-color" content="#451a03" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "חתונות רנה של תורה",
+        "alternateName": "חתונות כרמיאל",
+        "url": "https://torah-infused-weddings.web.app/",
+        "inLanguage": "he-IL",
+        "description": "לוח החתונות והשמחות של ישיבת רנה של תורה בכרמיאל, כולל חתונות קרובות ולוח שנה עברי."
+      }
+    </script>
+    <!-- STATIC_WEDDING_EVENTS_JSONLD -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;600;700;800;900&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+  </head>
+  <body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-amber-100 selection:text-amber-950">
+    <div id="startup-splash" class="startup-loader startup-loader-overlay" aria-hidden="true">
+        <svg viewBox="0 0 768 842">
+          <g class="startup-goblet-left" fill="none" stroke="#fff7ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" stroke-opacity=".8">
+            <path d="M289 221c-21 8-46 39-76 88l-25 43c-12 20-9 40 4 61 19 30 55 48 101 62l23 7c24 7 42-8 55-34 16-33 25-78 28-119 2-23-8-39-22-54l-39-39c-16-16-32-21-49-15z" fill="#fff" fill-opacity=".06" />
+            <path d="M289 221c31-3 59 12 79 36l31 35" stroke-width="5" />
+            <path d="M250 477c-20 67-56 144-86 188l14 9c34-37 70-113 94-193" stroke-width="5" />
+            <path d="M164 663c-28-14-61-18-84-5 7 21 41 41 79 48 27 5 51 0 62-14-15-13-36-23-57-29z" fill="#fff" fill-opacity=".08" stroke-width="5" />
+            <path d="M223 315c-27 40-48 73-43 97 5 24 31 44 66 58" stroke="#fff" stroke-width="2.5" stroke-opacity=".6" />
+          </g>
+          <g class="startup-goblet-right" fill="none" stroke="#fff7ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" stroke-opacity=".8">
+            <path d="M464 273c24-7 48 7 68 35l46 67c14 20 14 42 3 65-15 33-40 63-66 78-22 13-45 4-68-10-29-18-44-44-53-77-10-39-12-75-4-104 7-25 40-47 74-54z" fill="#fff" fill-opacity=".06" />
+            <path d="M464 273c25-7 49 6 69 35" stroke-width="5" />
+            <path d="M514 518c27 65 65 156 90 207l15-8c-21-60-60-153-87-210" stroke-width="5" />
+            <path d="M604 718c27-15 62-17 88-2-9 20-42 40-79 48-27 6-51 1-62-12 13-15 32-26 53-34z" fill="#fff" fill-opacity=".08" stroke-width="5" />
+            <path d="M439 321c-10 45-5 89 12 127 10 23 25 40 46 53" stroke="#fff" stroke-width="2.5" stroke-opacity=".6" />
+          </g>
+          <image class="startup-wine-rise" href="/assets/loading/wine-splash.png" x="0" y="0" width="768" height="842" preserveAspectRatio="none" />
+        </svg>
+    </div>
+    <!-- STATIC_WEDDINGS_SNAPSHOT -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
